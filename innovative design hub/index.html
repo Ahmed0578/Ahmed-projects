@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovative Design Hub Institute | Online Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2d3e50;
+            --success: #2ecc71;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgb(241, 239, 234);
+            color: rgb(8, 7, 7);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 2px 4px 20px black;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+        }
+        .logo img{
+background-color:  rgb(241, 239, 234);     
+color:  rgb(241, 239, 234);       
+background:  rgb(241, 239, 234);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: rgb(8, 8, 8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+       
+      
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(11, 13, 17, 0.8), rgba(17, 21, 26, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+           
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-hero {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        .btn-hero:hover{
+         transform: scale(1.04);
+        }
+
+        /* Courses Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 0.1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            justify-content: space-evenly;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-img {
+            height: 280px;
+            /* background-color: var(--secondary); */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* color: white; */
+            /* width: 400px; */
+            /* font-size: 3rem; */
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .course-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .btn-course {
+            background-color: var(--secondary);
+            color: white;
+            width: 100%;
+            padding: 10px;
+        }
+
+        /* Events Section */
+        .events {
+            background-color: var(--light);
+            padding: 3rem 0;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-date {
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Certificates Section */
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            margin-top: 100px;
+            font-size: 25px;
+            margin-bottom: 100px;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            /* height: 200px; */
+            margin-bottom: 3rem;
+        }
+
+       
+
+        .certificate-card {
+            background-color: white;
+            border-radius: 8px;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 2px 4px 18px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: transform 0.3s;
+        }
+
+       
+
+        .certificate-card:hover {
+            transform: scale(1.05);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        /* Reviews Dashboard */
+        .reviews {
+            background-color: var(--light);
+            padding: 3rem 0;
+        }
+
+        .reviews-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .rating {
+            color: gold;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 3rem 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Notes Access Modal */
+        .notes-modal {
+            max-width: 400px;
+        }
+
+        /* Payment Modal */
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--secondary);
+            background-color: #f0f8ff;
+        }
+
+        .payment-option.selected {
+            border-color: var(--secondary);
+            background-color: #e6f2ff;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        /* Demo Video */
+        .demo-video {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 2px 4px 20px  black;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 30%;
+            left: 25%;
+            width: 50%;
+            height: 50%;
+display: flex;
+justify-content: space-evenly;
+align-items: center;
+            border: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+.intro {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.intro h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.intro p {
+  margin-bottom: 40px;
+  font-size: 18px;
+  color: #555;
+}
+.profiles {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  /* gap: 40px; */
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* Profile Image Container */
+.profile {
+  text-align: center;
+  position: relative;
+}
+
+.profile img {
+  width: 560px;
+  height: 560px;
+  /* object-fit: cover; */
+  /* border-radius: 50%; */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  border: 4px solid #fff;
+  background-color: #fff;
+}
+
+/* Director's Image */
+.profile.director {
+  /* z-index: 1; */
+  /* position: absolute; */
+  margin-top: 40px;
+  margin-right: 70px;
+}
+
+/* CEO's Image - Slightly Above */
+.profile .ceo {
+  /* transform: translateY(599px); */
+  /* z-index: 2; */
+  /* margin-left: 0px; */
+  position: absolute;
+  
+}
+
+
+.intro a {
+    margin-top: 50px; background: cadetblue; color: white; text-decoration: none;
+}
+
+   .notes-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 100px;
+      padding: 20px;
+      align-content: center;
+
+    }
+
+    .notes-contanier {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 2px 4px 20px black;
+      width: 45%;
+      /* Two per line */
+      max-width: 400px;
+      text-align: center;
+      padding: 15px;
+      margin-bottom: 100px;
+      margin-top: 50px;
+    }
+
+    .notes-contanier img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .notes-contanier h3 {
+      margin: 10px 0 5px;
+      color: #007bff;
+    }
+
+    .notes-contanier p {
+      color: #555;
+      font-size: 14px;
+    }
+      .notes-contanier button {
+            margin-top: 20px;
+            background-color: rgb(4, 44, 54);
+            width: 200px;
+            color: white;
+            height: 50px;
+            border-radius: 7px;
+            font-size: 16px;
+            box-shadow: 2px 4px 6px black;
+        }
+
+       .notes-contanier button:hover {
+            color: rgb(7, 6, 6);
+            background-color: rgb(105, 144, 167);
+            font-weight: bold;
+            box-shadow: inset -7px -2px 7px 0px black;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img width="300px" src="assists/logo+name..jpeg" alt="">
+                    <!-- <i class="fas fa-graduation-cap"></i> -->
+                    <!-- <h1 style="font-family: 'Times New Roman', Times, serif; font-weight: bold; font-weight: 700; width: 300px;">&nbsp;&nbsp;<span style="font-size: 42px;">I</span>NNOV<span>A</span>TIVE <span style="font-size: 42px;"><b>D</span>ESIGN </b><span style="font-size: 42px;"><b>H</span>UB</b></h1> -->
+                    <!-- <br><br>
+                    <p>The Creative Designing hub </p> -->
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./courses.html">Courses</a></li>
+                        <li><a href="./faculty.html">Faculty</a></li>
+                        <li><a href="./events.html">Events</a></li>
+                        <li><a href="./certificate.html">Certificates</a></li>
+                        <li><a href="./notes.html">Notes</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            
+            </div>
+        </div>
+    </header>
+
+
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Advance Your Career with Online Education</h2>
+            <p>Join thousands of students learning high-demand skills with our expert instructors and industry-recognized certifications.</p>
+            <a style="text-decoration: none;" href="./courses.html" class="btn btn-hero">Explore Courses</a>
+        </div>
+    </section>
+ <section class="intro">
+    <h2>Faculty of IDH</h2>
+    <p>Meet the guiding forces behind our success.</p>
+
+    <div class="profiles">
+      <div class="profile director">
+        <img src="./assists/home/faculty-all.jpeg" alt="Director" />
+        <br><br>
+            <a  class="btn btn-hero" href="./faculty.html">Explore ( Faculty of IDH )</a>
+
+        <!-- <h3>SIR MUHAMMAD AHSAN </h3>
+        <br> -->
+                <!-- <p><b>DIRECTOR OF ( IDH ) Innovative Design Hub</b> <br>also a teacher of Graphic Design illustrator</p> -->
+
+      </div>
+      <br><br>
+      <!-- <div class="profile ceo">
+        <img src="./assists/home/faculty2.jpeg  " alt="CEO" />
+        <h3>ABDUL HANNAN MEMON</h3>
+        <br>
+        <p style="margin-left: 10px;"><b>CEO OF ( IDH ) Innovative Design Hub</b>
+            <br> teacher of lectures and  web Development course </p>
+      </div>
+    </div> -->
+    <br><br>
+  </section>
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Popular Courses</h2>
+                <p>Choose from a variety of courses designed to help you achieve your career goals</p>
+            </div>
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img class="course-img"  src="./assists/home/course-1.jpeg" alt="">
+                    </div>
+                    <br>
+                    <div class="course-content">
+                        <h3>Front-End web Developer</h3>
+                        <p>Learn to build a modern and Responsive websites become a Professional Front-End developer </p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 6 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Beginner</span>
+                        </div>
+                        <div class="course-price">5000/-</div>
+                        <!-- <button class="btn btn-course apply-now" data-course="Full Stack Web Development">Apply Now</button> -->
+                                           <a href="./web-design.html"><button class="btn btn-course apply-now" data-course="Data Science & Analytics">  Visit course </button></a>
+
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img style="margin-top: 25px;" width="250px" src="./assists/home/course-2.jpeg" alt="">
+                    </div>
+                    <br><br>
+                    <div class="course-content">
+                        <h3>English language</h3>
+                        <p>High-Level English course popular in digital Era speak confidentaly </p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 4 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Intermediate</span>
+                        </div>
+                        <div class="course-price">4000/-</div>
+                        <!-- <button class="btn btn-course apply-now" data-course="Data Science & Analytics">Apply Now</button> -->
+                                           <a href="./english.html"><button class="btn btn-course apply-now" data-course="Data Science & Analytics">  Visit course </button></a>
+
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img style="margin-top: 25px;" width="250px" src="./assists/home/course-3.jpeg" alt="">
+                    </div>
+                    <br><br>
+                    <div class="course-content">
+                        <h3>E-commerce </h3>
+                        <p>E-commerce is a digital and popular course of that Era nation towards to it</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 4 Weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> Beginner</span>
+                        </div>
+                        <div class="course-price">5000/-</div>
+                        <!-- <button class="btn btn-course apply-now" data-course="Mobile App Development">Apply Now</button> -->
+                                        <a href="./shopify-amazon.html"><button class="btn btn-course apply-now" data-course="Data Science & Analytics">  Visit course </button></a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Events</h2>
+                <p>Join our community events and enhance your learning experience</p>
+            </div>
+            <div class="events-grid">
+                <!-- Event 1 -->
+                <div class="event-card">
+                    <!-- <div class="event-date"> -->
+                        <!-- <div class="day">15</div>
+                        <div class="month">August</div> -->
+                        <img style="margin-left: 70px;" class="course-img" src=".//assists/home/event-2.jpeg" alt="">
+                    <!-- </div> -->
+                    <div class="event-content">
+                        <h3>English language Demo </h3>
+                        <p>Join us for a special online event speak english confidently  guest speakers  activities.</p>
+                        <p><i class="far fa-clock"></i> 5:00 - 6:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="event-card">
+                    <!-- <div class="event-date">
+                        <div class="day">22</div>
+                        <div class="month">August</div>
+                    </div> -->
+                    <img style="margin-left: 35px;" class="course-img" src="./assists/home/event-5.jpeg" alt="">
+                    <div class="event-content">
+                        <h3>Career Development webinar</h3>
+                        <p>Learn about skills  technical interviews with industry experts.</p>
+                        <p><i class="far fa-clock"></i> 5:00 - 6:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="event-card">
+                    <!-- <div class="event-date">
+                        <div class="day">05</div>
+                        <div class="month">September</div>
+                    </div> -->
+                    <img style="margin-left: 35px;" class="course-img" src="./assists/home/event-4.jpeg" alt="">
+                    <div class="event-content">
+                        <h3>Internship Program</h3>
+                        <p>Chance to connect with innovative design hub  and get industry level companies.</p>
+                        <p><i class="far fa-clock"></i> 2 - 3 Months</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Certificates</h2>
+                <p>Industry-recognized certifications to boost your career</p>
+            </div>
+            <div class="certificates-grid">
+                <!-- Certificate 1 -->
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <img width="300px" src="./assists/home/certificate-1.jpeg" alt="">
+                    </div>
+                    <h3>Achievement Certification</h3>
+                    <p>Validate your expertise with our Achievement-level certificates</p>
+                </div>
+                
+                <!-- Certificate 2 -->
+                <!-- <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Advanced Specialization</h3>
+                    <p>Showcase specialized skills with advanced certification tracks</p>
+                </div> -->
+                
+               
+                <!-- Certificate 4 -->
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <img width="300px" src="./assists/home/certificate-2.jpeg" alt="">
+                    </div>
+                    <h3>Completion Certificate</h3>
+                    <p>Earn a certificate upon successful completion of any course</p>
+                </div>
+
+                 <!-- Certificate 3 -->
+                <div  class="certificate-card">
+                    <div class="certificate-icon">
+                        <img width="300px" src="./assists/home/old-certificate.jpeg" alt="">
+                    </div>
+                    <h3>Old Certification</h3>
+                    <p>Our highest level of certificationto complete course</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Dashboard -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Student Reviews</h2>
+                <p>See what our students have to say about their learning experience</p>
+            </div>
+            <div class="reviews-container">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="./assists/home/review-1.jpeg" alt="Sarah Johnson">
+                            <div>
+                                <h4>Ahmed Memon</h4>
+                                <p>innovative design hub Student</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p>"I am 
+                        <br>
+MUHAMMAD AHMED 💻🌐
+<br>
+completed web design course from 
+<br>
+" INNOVATIVE DESIGN HUB "  highly - recommended teach everything very well provide professional Notes to understand provide recorded classes to revise everything Resurnable fee 
+very well online  Institute professional and coparative sir ( Abdul Hannan Memon )  help in many turn's"</p>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="data:image/jpeg;base64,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" alt="Michael Chen">
+                            <div>
+                                <h4>Nadia Jabbar</h4>
+                                <p>innovative design hub Student</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p>"Sir explains everything very well.. It's a good platform, highly recommended.""</p>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="./assists/home/review-3.jpeg" alt="Priya Patel">
+                            <div>
+                                <h4>Ammar Awan</h4>
+                                <p>innovative design hub Student</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p>"I am Ammar Hassan, I just wrapped up my web designing course at Innovative Designer, and I'm thrilled to share my thoughts on the experience. This course has been a game-changer for me. I've delved into the world of design principles, got hands-on with coding languages like HTML and CSS, and even dabbled in JavaScript for that extra interactivity kick.
+The blend of theory and practice in this course is spot on. I've honed my skills in creating not just good-looking websites but ones that are intuitive and user-friendly too. Massive shoutout to the instructor (Abdul Hannan) for his unwavering support and guidance.
+He have been the wind beneath my wings, pushing me to new heights creatively and technically. I'm grateful for the challenging projects that stretched my abilities, the collaborative spirit that fueled teamwork, and the innovative teaching methods that kept things fun and engaging. Sharing this review is not just about showcasing my skills but also about spreading the inspiration to keep learning and growing. Cheers to Innovative Design Hub for a course that's truly been a journey of growth and creativity!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Course Demo</h2>
+                <p>Get a preview of our teaching style and course content</p>
+            </div>
+            <div class="demo-video">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" title="Course Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- <h1 style="display: flex; justify-content: space-evenly; align-items: center; font-weight: bold;">Notes</h1> -->
+     <div class="section-title">
+                <h2>Notes</h2>
+                <p>Get a preview of professioanl and helpful Notes</p>
+            </div>
+      <div class="notes-card">
+      <div class="notes-contanier">
+        <img style=" background-color: white;  border-color: 2px solid black;" src="./assists/notes/webdesign.png"
+          alt="course 1">
+        <h3>WEBSITE DESIGN NOTES </h3>
+        <p><i> Zero to Hero <br> in CODING
+            <br>Develope your coding Skills </i> <br>
+
+          <a href="https://drive.google.com/file/d/1CxB4CiwiatBjqNE1T_VOGvMLyT14vdN1/view?usp=drivesdk"><button>Download</button></a>
+      </div>
+    </div>
+
+
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./courses.html">Courses</a></li>
+                        <li><a href="./events.html">Events</a></li>
+                        <li><a href="./certificate.html">Certificates</a></li>
+                        <li><a href="./notes.html">Notes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Courses</h3>
+                    <ul>
+                        <li><a href="./web-design.html">Web Designing</a></li>
+                        <li><a href="./shopify-amazon.html">Shopify</a></li>
+                        <li><a href="./graphic-design.html">Graphic Design</a></li>
+                        <li><a href="./english.html">English Language</a></li>
+                        <li><a href="./digital-markiting.html">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Work With us</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./events.html">Internship</a></li>
+                        <li><a href="./faculty.html">Faculty</a></li>
+                    </ul>
+                </div>
+            </div>
+               
+            <div class="copyright">
+                <p>&copy; 2025 Innovative Design Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Apply Now Modal -->
+    <div class="modal" id="applyModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Apply for <span id="courseName"></span></h2>
+            
+            <div class="demo-video">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" title="Course Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="applicantName">Full Name</label>
+                    <input type="text" id="applicantName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicantEmail">Email Address</label>
+                    <input type="email" id="applicantEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicantPhone">Phone Number</label>
+                    <input type="tel" id="applicantPhone" class="form-control" required>
+                </div>
+                
+                <h3 style="margin: 1.5rem 0 1rem;">Select Payment Method</h3>
+                <div class="payment-options">
+                    <div class="payment-option" data-method="credit">
+                        <div class="payment-icon">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <p>Credit Card</p>
+                    </div>
+                    <div class="payment-option" data-method="paypal">
+                        <div class="payment-icon">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <p>PayPal</p>
+                    </div>
+                    <div class="payment-option" data-method="bank">
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <p>Bank Transfer</p>
+                    </div>
+                    <div class="payment-option" data-method="crypto">
+                        <div class="payment-icon">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <p>Cryptocurrency</p>
+                    </div>
+                </div>
+                <input type="hidden" id="selectedPayment" name="paymentMethod" required>
+                
+                <button type="submit" class="btn btn-submit" style="margin-top: 1.5rem;">Complete Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notes Access Modal -->
+    <div class="modal" id="notesModal">
+        <div class="modal-content notes-modal">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Access Course Notes</h2>
+            <p>To access the course notes, please enter your email address. Our admin will review your request and grant access if approved.</p>
+            <form id="notesRequestForm">
+                <div class="form-group">
+                    <label for="notesEmail">Email Address</label>
+                    <input type="email" id="notesEmail" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-submit">Request Access</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const applyButtons = document.querySelectorAll('.apply-now');
+        const applyModal = document.getElementById('applyModal');
+        const courseNameSpan = document.getElementById('courseName');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const selectedPaymentInput = document.getElementById('selectedPayment');
+        const applicationForm = document.getElementById('applicationForm');
+        const notesAccessButton = document.querySelector('.notes-access');
+        const notesModal = document.getElementById('notesModal');
+        const notesRequestForm = document.getElementById('notesRequestForm');
+        const contactForm = document.getElementById('contactForm');
+
+        // Apply Now Button Click
+        applyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const courseName = this.getAttribute('data-course');
+                courseNameSpan.textContent = courseName;
+                applyModal.style.display = 'flex';
+            });
+        });
+
+        // Notes Access Button Click
+        notesAccessButton.addEventListener('click', function() {
+            notesModal.style.display = 'flex';
+        });
+
+        // Close Modal Buttons
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                applyModal.style.display = 'none';
+                notesModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === applyModal) {
+                applyModal.style.display = 'none';
+            }
+            if (event.target === notesModal) {
+                notesModal.style.display = 'none';
+            }
+        });
+
+        // Payment Option Selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                // Set the selected payment method
+                selectedPaymentInput.value = this.getAttribute('data-method');
+            });
+        });
+
+        // Application Form Submission
+        applicationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application submitted successfully! Our team will contact you shortly.');
+            applyModal.style.display = 'none';
+            this.reset();
+            // Reset payment selection
+            paymentOptions.forEach(opt => opt.classList.remove('selected'));
+            selectedPaymentInput.value = '';
+        });
+
+        // Notes Request Form Submission
+        notesRequestForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('notesEmail').value;
+            alert(`Access request submitted for ${email}. Our admin will review your request and contact you soon.`);
+            notesModal.style.display = 'none';
+            this.reset();
+        });
+
+        // Contact Form Submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

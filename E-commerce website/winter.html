@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+ #aside {
+        width: 300px;
+        height: 100vh;
+        background: rgb(51, 48, 48);
+        color: white;
+    }
+   aside {
+        width: 300px;
+        height: 100vh;
+        background: rgb(51, 48, 48);
+        color: white;
+        align-items: center;
+        justify-content: center;
+        /* margin-left: 200px; */
+    }
+    aside ul li {
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        letter-spacing: 1px;
+        margin-left: 100px;
+
+    }
+    aside a {
+        text-decoration: none;
+        color: white;
+        font-weight: lighter;
+    }
+    aside ul li:hover {
+font-size: 26px;
+/* background: 2px 4px 20px  black; */
+color: black;
+text-shadow: 1px 2px 1px black;
+
+    }
+        *{
+        margin: 0;
+        padding: 0;
+    }
+    /* header {
+        width: 100px;
+        height: 15vh;
+        display: flex;
+    } */
+    nav {
+        /* margin: 50px; */
+        background: rgb(180, 163, 163);
+        /* box-shadow: 2px 4px 20px gray; */
+        box-shadow: -20px 4px 20px 0px , 18px -4px 20px 0px gray;
+        display: flex;
+        justify-content: space-evenly;
+        height: 80px;
+        border: none;
+
+    }
+    nav h1 {
+        /* margin: 30px; */
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-weight: bold;
+        font-size: 26px;
+        margin-top: 24px;
+        
+
+    }
+    nav   ul  {
+        display: flex;
+        /* list-style: none; */
+        justify-content: space-evenly;
+        gap: 50px;
+        margin-top: 25px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+    }
+    nav ul li {
+        list-style: none;
+        align-items: center;
+    }
+    nav ul li a{
+        color: black;
+        text-decoration: none;
+    }
+    nav ul li a:hover{
+        color: rgb(7, 6, 6);
+        width: fit-content;
+        height: fit-content;
+        /* background: rgb(0, 0, 0); */
+        /* background: 10px 20px 20px  black ; */
+        box-shadow: 1px 2px 40px rgb(5, 5, 5);
+        font-weight: bold;
+        /* margin: ; */
+        border: 0px;
+
+        /* text-decoration: none; */
+
+    }
+   #aside {
+        width: 300px;
+        height: 100vh;
+        background: rgb(51, 48, 48);
+        color: white;
+    }
+   aside {
+        width: 1000px;
+        height: 200vh;
+        background: rgb(51, 48, 48);
+        color: white;
+        align-items: center;
+        justify-content: center;
+        /* margin-left: 200px; */
+    }
+    aside ul li {
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        letter-spacing: 1px;
+        margin-left: 80px;
+
+    }
+    aside a {
+        text-decoration: none;
+        color: white;
+        font-weight: lighter;
+    }
+    aside ul li:hover {
+font-size: 26px;
+/* background: 2px 4px 20px  black; */
+color: black;
+text-shadow: 1px 2px 1px black;
+
+    }
+    /* aside ul li a:hover {
+font-size: 26px;
+background: 2px 4px 20px  black;
+color: rgb(255, 253, 253);
+text-shadow: 1px 2px 1px black;
+background-color: black;
+width: 200px;
+box-shadow: 2px 4px 2px solid black;
+    } */
+        /* img {
+        width: 200px;
+        height: 200px;
+        border-radius: 200%;
+        margin-top: 30px;
+        margin-left: 100px;
+     }
+img:hover {
+    transform: scale(1.04);
+} */
+.artical img {
+    margin-top: 25px;
+    /* width: 1000px; */
+    /* height: 500px; */
+    margin-left: 20px;
+
+}
+.artical h1 {
+    position: absolute;
+      letter-spacing: 1px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgb(7, 5, 5);
+      font-size: 24px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+}
+
+
+      .image-row {
+      display: flex;
+      justify-content: center;
+      gap: 150px;
+      margin-top: 40px;
+    }
+
+    .image-box {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 20px;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+
+    .image-box .image-name {
+      position: absolute;
+      letter-spacing: 1px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgb(7, 5, 5);
+      font-size: 24px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      /* text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); */
+    }
+
+    .image-box:hover img {
+      opacity: 0.4;
+  transform: scale(1.04);
+    }
+
+    .image-box:hover .image-name {
+      opacity: 1;
+    }
+           /* Footer  */
+
+   .footer-btn button:hover {
+        font-weight: bold;
+        border: 2px solid black;
+     box-shadow: inset 1px 0px 9px 2px black;;
+    }
+
+        .footer {
+            background: rgb(180, 163, 163);
+            color: #ffffff;
+            padding: 40px 20px 20px;
+            margin-top: 50px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-brand {
+            flex: 1 1 300px;
+        }
+
+        .footer-brand h2 {
+            font-size: 24px;
+            color: #000000;
+        }
+
+        .footer-brand h2 span {
+            color: #000000;
+        }
+
+        .footer-brand p {
+            margin: 10px 0 20px;
+        }
+
+        .social-icons a {
+            color: #020202;
+
+            margin-right: 12px;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #0c0e0e;
+        }
+
+        .footer-links,
+        .footer-newsletter {
+            flex: 1 1 200px;
+        }
+
+        .footer-links h3,
+        .footer-newsletter h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #000000;
+            ;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul a {
+            color: #000000;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul a:hover {
+            color: #fff;
+        }
+
+        .footer-newsletter p {
+            margin-bottom: 10px;
+        }
+
+        .footer-newsletter form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-newsletter input {
+            padding: 8px;
+            flex: 1;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* .footer-newsletter button {
+            padding: 8px 16px;
+            background: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        } */
+
+        /* .footer-newsletter button:hover {
+            background: rgb(170, 107, 228);
+
+        } */
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+          button   {
+/* background: transparent; */
+width: 150px;
+height: 5vh;
+color: white;
+font-weight: bold;
+border-radius: 0%;
+/* display: flex; */
+margin-top: 50px;
+margin-left: 20px;
+/* justify-content: centr; */
+        background: rgb(36, 87, 88);
+border: 1px solid black;
+box-shadow:  -4px 0px 6px 2px black;;
+/* margin-top: 500px; */
+    }
+    button:hover {
+        /* background-color: orange; */
+        font-weight: bold;
+        border: 2px solid black;
+     box-shadow: inset 1px 0px 9px 2px black;;
+    }
+
+
+    /* top scroll bar */
+       .top {
+      /* position: fixed; */
+      bottom: 20px;
+      right: 30px;
+      background: rgb(255, 249, 249);
+      color: rgb(3, 3, 3);
+      text-decoration: none;
+      font-size: 26px;
+      padding: 12px 16px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      margin-left: 1250px;
+      /* z-index: 1; */
+      position: fixed;
+      /* display: none; */
+    }
+       
+          .top:hover {
+       background: rgb(71, 66, 57);
+            color: white;
+    }
+    .heading {
+      text-align: center;
+    }
+
+    .heading h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      margin-top: 150px;
+      color: #111827;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .heading p {
+      font-size: 1.2rem;
+      color: #555;
+      font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+      margin-bottom: 150px;
+    }
+    
+        
+</style>
+
+<body>
+    <a href="top"></a>
+
+    <header>
+        <nav>
+            <h1>A.REHMAN &nbsp; COLLECTION</h1>
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./collection.html">Collection</a>   
+</li>
+                <li><a href="./mens.html">Men's</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="artical">
+ <img width="1300px" src="./assists/winter/winter_banner.jpg" alt="">
+ <h1>WINTER</h1>
+ </div>
+
+
+ <div class="heading">
+    <h2>Style that speaks for you</h2>
+    <p>Discover premium quality , asthetic apparel for every season at <b>A.Rehman collection</b></p>
+  </div>
+
+ <div class="image-row">
+    <div class="image-box"><a href="./winter-alkaram.html"><img src="./assists/winter/alkaram/alkaram-1.jpeg" alt=""></a><h2 class="image-name"> ALKARAM</h2></div>
+    <div class="image-box"><a href="./winter-iznik.html"><img src="./assists/winter/iznik/iznik-1.jpeg" alt=""></a><h2 class="image-name">IZNIK</h2></div>
+ </div>
+ <br><br>
+ <div class="image-row">
+    <div class="image-box"><a href="./maria-b.html"><img src="./assists/winter/maria-b/maria-b-1.jpeg" alt=""></a><h2 class="image-name">MARIA-B</h2></div>
+    <div class="image-box"><a href="./winter-vm.html"><img src="./assists/winter/vm/vm-1.jpeg" alt=""></a><h2 class="image-name">VM</h2></div>
+ </div>
+ <br><br>
+ <div class="image-row">
+    <div class="image-box"><a href="./peach.html"><img src="./assists/winter/peach/peach-1.jpeg" alt=""></a><h2 class="image-name">PEACH</h2></div>
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+ </div>
+ <br><br>
+ <!-- <div class="image-row">
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+ </div>
+ <br><br>
+ <div class="image-row">
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+ </div> -->
+ <br><br>
+ <!-- <div class="image-row">
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+ </div>
+ <br><br>
+ <div class="image-row">
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+    <div class="image-box"><a href=""><img src="" alt=""></a><h2 class="image-name"></h2></div>
+ </div> -->
+ 
+               <!-- Footer -->
+            <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>A.Rehman Collection</h2>
+                <p style="color: rgb(0, 0, 0);">Stayles That Speak For You </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./collection.html">collection</a></li>
+                    <li><a href="./mens.html">Men's</a></li>
+                    <li><a href="./Categoure.html">Categoures</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-btn">
+                <h3 style="color: black;">Stay Updated</h3>
+                <p style="color: black;">Get the latest  content  !</p>
+                <form id="myform">
+                    <input style=" padding: 8px;
+            flex: 1;
+            border: none;
+            border-radius: 5px;" id="email" type="email" placeholder="Your email address" required />
+                    <button><a style="text-decoration: none; color: rgb(243, 241, 241); justify-content: center;" href="https://youtube.com/@a.rehman_collection?si=of9cwssGlX4ATdFc">Subscribe</button></a>
+                    <p id="result" class="success"></p>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p style="color: black;">&copy; 2025 A.Rehman Collection . All rights reserved.</p>
+        </div>
+    </footer>
+   <a href="#top" class="top">&#8679;</a>
+ <a href="down"></a>
+</body>
+
+</html>

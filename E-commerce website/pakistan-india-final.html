@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pakistan vs India Missile Demo</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      background: black;
+    }
+
+    /* Background: Pakistan team + flag */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        url("https://img.ipl.com/upload/20250226/af4f6804a4973c595c268066e6d1b5d4.webp") no-repeat center/cover,
+        url("") no-repeat center/cover;
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    /* Vertical watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      writing-mode: horizontal-tb;
+      text-orientation: sideways;
+      font-size: 4rem;
+      font-weight: bold;
+      color: white;
+      opacity: 0.5;
+      pointer-events: none;
+      margin-left: 400px;
+    }
+
+    /* Target (Virat Kohli / India) */
+    .target {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 1;
+    }
+    .target img {
+      width: 120px;
+      border-radius: 8px;
+      border: 3px solid white;
+    }
+    .target span {
+      display: block;
+      margin-top: 5px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    /* Launch button */
+    .launch-btn {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      background: green;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Missile */
+    .missile {
+      position: absolute;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      transition: transform 2s linear;
+      z-index: 2;
+    }
+
+    /* Trophy + Win text (hidden by default) */
+    .trophy {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      text-align: center;
+      transition: transform 11s ease;
+      z-index: 3;
+    }
+    .trophy img {
+      width: 180px;
+    }
+    .trophy h1 {
+      margin: 10px 0 0;
+      font-size: 3rem;
+      color: gold;
+      text-shadow: 2px 2px 6px black;
+    }
+
+    /* Hover effect: missile + trophy */
+    .launch-btn:hover ~ .missile {
+      transform: translate(-50%, -500px);
+    }
+    .launch-btn:hover ~ .trophy {
+      transform: translateX(-50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vertical text -->
+  <div class="watermark">Ahmed Developer</div>
+
+  <!-- Target (Kohli) -->
+  <div class="target">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLGQqfqaDFbBZk4yefCOI3GRXBYe_WlVWjKw&s" alt="Virat Kohli">
+    <span>Virat Kohli</span>
+  </div>
+
+  <!-- Button -->
+  <button class="launch-btn">Launch 🚀</button>
+
+  <!-- Missile -->
+  <img  src="https://static.vecteezy.com/system/resources/thumbnails/015/310/452/small_2x/ballistic-missile-in-realistic-style-military-rocket-colorful-illustration-png.png " class="missile" alt="Missile">
+
+  <!-- Trophy -->
+  <div class="trophy">
+    <img src="https://khelnow.com/icc-champions.svg" alt="Trophy">
+    <h1 style="letter-spacing: 2px; color: rgb(255, 255, 255); font-weight: bolf;">INSHALLAH <br> PAKISTAN <br>  WIN 🏆</h1>
+  </div>
+
+</body>
+</html>
